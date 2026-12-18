@@ -18,3 +18,64 @@ a {
 * {
   box-sizing: border-box;
 }
+
+.landing-atmosphere {
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgb(34 211 238 / 5%), transparent 34%),
+    radial-gradient(ellipse at 82% 28%, rgb(167 139 250 / 5%), transparent 36%),
+    radial-gradient(ellipse at 54% 92%, rgb(96 165 250 / 3%), transparent 38%);
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .path-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+.path-prompt {
+  color: #a1a1aa;
+  background-image: linear-gradient(
+    105deg,
+    #a1a1aa 0%,
+    #a1a1aa 41%,
+    #d4d4d8 46%,
+    #ffffff 50%,
+    #d4d4d8 54%,
+    #a1a1aa 59%,
+    #a1a1aa 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: path-prompt-shine 12s linear infinite;
+}
+
+@keyframes path-prompt-shine {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+
+  50% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-prompt {
+    background-image: none;
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

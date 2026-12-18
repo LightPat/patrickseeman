@@ -1,33 +1,113 @@
 import Head from 'next/head';
+import type { ComponentType, SVGProps } from 'react';
 import type { NextPage } from 'next';
+
+type Accent = 'teal' | 'indigo' | 'blue';
 
 interface PathOption {
   name: string;
   description: string;
   href: string;
-  accent: string;
+  accent: Accent;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
 }
+
+const GuitarIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    {...props}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M14.4 4.2 19.8 9.6m-7.2-3.8 5.6 5.6m-8.8 2.4a3.1 3.1 0 1 0 4.4 4.4 3.1 3.1 0 0 0-4.4-4.4Zm2.2 2.2 5.8-5.8m-8 3.6L7.2 6.8l1.4-1.4 7.2 7.2m-8.6-5.8-2.1 2.1a2.1 2.1 0 0 0 0 3l2.2 2.2"
+    />
+    <circle cx="13.6" cy="17.4" r=".65" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const TerminalIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    {...props}
+  >
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m7.5 9 2.5 2.5-2.5 2.5m5 0h4"
+    />
+  </svg>
+);
+
+const SparklesIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    {...props}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14ZM5 3l.7 1.3L7 5l-1.3.7L5 7l-.7-1.3L3 5l1.3-.7L5 3Z"
+    />
+  </svg>
+);
+
+const accents: Record<Accent, { icon: string; line: string; hover: string }> = {
+  teal: {
+    icon: 'text-teal-300 bg-teal-300/10 ring-teal-300/15',
+    line: 'from-transparent via-teal-300/75 to-transparent',
+    hover:
+      'hover:border-teal-300/45 hover:shadow-[0_0_32px_rgba(20,184,166,0.12)] hover:bg-teal-300/[0.035] focus-visible:border-teal-300/70 focus-visible:ring-teal-300/60',
+  },
+  indigo: {
+    icon: 'text-indigo-300 bg-indigo-300/10 ring-violet-300/20',
+    line: 'from-transparent via-indigo-300/75 to-transparent',
+    hover:
+      'hover:border-violet-300/45 hover:shadow-[0_0_32px_rgba(99,102,241,0.12)] hover:bg-indigo-300/[0.035] focus-visible:border-violet-300/70 focus-visible:ring-violet-300/60',
+  },
+  blue: {
+    icon: 'text-blue-300 bg-blue-300/10 ring-blue-300/15',
+    line: 'from-transparent via-blue-300/75 to-transparent',
+    hover:
+      'hover:border-blue-300/45 hover:shadow-[0_0_32px_rgba(96,165,250,0.12)] hover:bg-blue-300/[0.035] focus-visible:border-blue-300/70 focus-visible:ring-blue-300/60',
+  },
+};
 
 const paths: PathOption[] = [
   {
     name: 'Music',
     description: 'Guitar, sessions & projects',
     href: 'https://music.patrickseeman.com',
-    accent: 'from-teal-500 to-cyan-500',
+    accent: 'teal',
+    icon: GuitarIcon,
+  },
+  {
+    name: 'AI',
+    description: 'Custom agents, automation & production systems',
+    href: 'https://ai.patrickseeman.com',
+    accent: 'blue',
+    icon: SparklesIcon,
   },
   {
     name: 'Web3',
     description: 'Smart contracts, DeFi & audits',
     href: 'https://web3.patrickseeman.com',
-    accent: 'from-indigo-500 to-violet-500',
+    accent: 'indigo',
+    icon: TerminalIcon,
   },
-  // Easy to extend later:
-  // {
-  //   name: 'AI',
-  //   description: 'Coming soon',
-  //   href: 'https://ai.patrickseeman.com',
-  //   accent: 'from-blue-500 to-indigo-500',
-  // },
 ];
 
 const Home: NextPage = () => {
@@ -37,13 +117,13 @@ const Home: NextPage = () => {
         <title>Patrick Seeman</title>
         <meta
           name="description"
-          content="Patrick Seeman — Music and Web3. Choose a path."
+          content="Patrick Seeman — Music, AI and Web3. Choose a path."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:title" content="Patrick Seeman" />
         <meta
           property="og:description"
-          content="Choose a path — Music or Web3."
+          content="Choose a path — Music, AI or Web3."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://patrickseeman.com" />
@@ -55,29 +135,40 @@ const Home: NextPage = () => {
         <meta name="theme-color" content="#0a0a0a" />
       </Head>
 
-      <main className="min-h-screen flex flex-col items-center justify-center px-6 py-16">
-        <div className="w-full max-w-3xl text-center">
-          <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight text-white">
+      <main className="landing-atmosphere flex min-h-screen flex-col items-center justify-center px-6 py-16">
+        <div className="-translate-y-5 w-full max-w-5xl text-center">
+          <h1 className="text-5xl font-semibold tracking-[-0.045em] text-white sm:text-7xl">
             Patrick Seeman
           </h1>
-          <p className="mt-4 text-lg text-zinc-400">Choose a path</p>
+          <p className="path-prompt mt-4 text-lg">Choose a path</p>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            {paths.map((path) => (
+          <div className="path-grid mt-14 gap-6 text-left">
+            {paths.map(({ name, description, href, accent, icon: Icon }) => (
               <a
-                key={path.name}
-                href={path.href}
-                className="group relative block overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/60 p-8 text-left transition-all hover:border-zinc-600 hover:bg-zinc-900/80 focus:outline-none focus:ring-2 focus:ring-zinc-500"
+                key={name}
+                href={href}
+                className={`group relative flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-950/60 p-6 pb-4 transition-[transform,border-color,background-color,box-shadow] duration-500 ease-in-out hover:-translate-y-1 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] motion-reduce:transition-none ${accents[accent].hover}`}
               >
-                <div
-                  className={`absolute -top-px inset-x-0 h-1.5 rounded-t-2xl bg-gradient-to-r ${path.accent} opacity-80 group-hover:opacity-100`}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-5 top-0 h-px rounded-full bg-gradient-to-r ${accents[accent].line}`}
                 />
-                <h2 className="text-2xl font-medium text-white">{path.name}</h2>
-                <p className="mt-2 text-sm text-zinc-400">{path.description}</p>
-                <span className="mt-6 inline-flex items-center text-sm font-medium text-zinc-300 group-hover:text-white">
+                <div className="flex items-start gap-4">
+                  <span
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 ${accents[accent].icon}`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 pt-0.5">
+                    <h2 className="text-2xl font-medium text-white">{name}</h2>
+                    <p className="mt-2 text-sm text-zinc-400">{description}</p>
+                  </div>
+                </div>
+                <span className="mt-auto inline-flex items-center self-end pt-6 text-sm font-medium text-zinc-300 transition-colors group-hover:text-white">
                   Continue
                   <svg
-                    className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                    className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
