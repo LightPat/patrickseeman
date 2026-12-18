@@ -30,7 +30,7 @@ const GuitarIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const TerminalIcon = (props: SVGProps<SVGSVGElement>) => (
+const RobotIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     aria-hidden="true"
     fill="none"
@@ -39,16 +39,17 @@ const TerminalIcon = (props: SVGProps<SVGSVGElement>) => (
     strokeWidth={1.6}
     {...props}
   >
-    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="m7.5 9 2.5 2.5-2.5 2.5m5 0h4"
-    />
+    <rect x="4" y="8" width="16" height="10" rx="2" />
+    <circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    <path strokeLinecap="round" d="M12 4v2" />
+    <path strokeLinecap="round" d="M8 18v2" />
+    <path strokeLinecap="round" d="M16 18v2" />
   </svg>
 );
 
-const SparklesIcon = (props: SVGProps<SVGSVGElement>) => (
+const ShieldCoinIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     aria-hidden="true"
     fill="none"
@@ -60,8 +61,12 @@ const SparklesIcon = (props: SVGProps<SVGSVGElement>) => (
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
-      d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14ZM5 3l.7 1.3L7 5l-1.3.7L5 7l-.7-1.3L3 5l1.3-.7L5 3Z"
+      d="M12 3.5 5 6.5v5.5c0 4.2 3.1 7.1 7 8.5 3.9-1.4 7-4.3 7-8.5V6.5L12 3.5z"
     />
+    <circle cx="12" cy="12" r="3.2" />
+    <path strokeLinecap="round" d="M12 9.5v1.2" />
+    <path strokeLinecap="round" d="M12 13.3v1.2" />
+    <path strokeLinecap="round" d="M10.3 11.2h3.4" />
   </svg>
 );
 
@@ -99,14 +104,14 @@ const paths: PathOption[] = [
     description: 'Custom agents, automation & production systems',
     href: 'https://ai.patrickseeman.com',
     accent: 'blue',
-    icon: SparklesIcon,
+    icon: RobotIcon,
   },
   {
     name: 'Web3',
     description: 'Smart contracts, DeFi & audits',
     href: 'https://web3.patrickseeman.com',
     accent: 'indigo',
-    icon: TerminalIcon,
+    icon: ShieldCoinIcon,
   },
 ];
 
