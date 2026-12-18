@@ -13,13 +13,13 @@ const paths: PathOption[] = [
     name: 'Music',
     description: 'Guitar, sessions & projects',
     href: 'https://music.patrickseeman.com',
-    accent: 'from-red-500 to-orange-500',
+    accent: 'from-teal-500 to-cyan-500',
   },
   {
     name: 'Web3',
     description: 'Smart contracts, DeFi & audits',
     href: 'https://web3.patrickseeman.com',
-    accent: 'from-cyan-500 to-blue-500',
+    accent: 'from-indigo-500 to-violet-500',
   },
   // Easy to extend later:
   // {
