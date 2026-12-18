@@ -13,13 +13,13 @@ const paths: PathOption[] = [
     name: 'Music',
     description: 'Guitar, sessions & projects',
     href: 'https://music.patrickseeman.com',
-    accent: 'from-violet-500 to-fuchsia-500',
+    accent: 'from-red-500 to-orange-500',
   },
   {
     name: 'Web3',
     description: 'Smart contracts, DeFi & audits',
     href: 'https://web3.patrickseeman.com',
-    accent: 'from-emerald-500 to-cyan-500',
+    accent: 'from-cyan-500 to-blue-500',
   },
   // Easy to extend later:
   // {
@@ -67,10 +67,10 @@ const Home: NextPage = () => {
               <a
                 key={path.name}
                 href={path.href}
-                className="group relative block rounded-2xl border border-zinc-800 bg-zinc-950/60 p-8 text-left transition-all hover:border-zinc-600 hover:bg-zinc-900/80 focus:outline-none focus:ring-2 focus:ring-zinc-500"
+                className="group relative block overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/60 p-8 text-left transition-all hover:border-zinc-600 hover:bg-zinc-900/80 focus:outline-none focus:ring-2 focus:ring-zinc-500"
               >
                 <div
-                  className={`absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r ${path.accent} opacity-80 group-hover:opacity-100`}
+                  className={`absolute -top-px inset-x-0 h-1.5 rounded-t-2xl bg-gradient-to-r ${path.accent} opacity-80 group-hover:opacity-100`}
                 />
                 <h2 className="text-2xl font-medium text-white">{path.name}</h2>
                 <p className="mt-2 text-sm text-zinc-400">{path.description}</p>
