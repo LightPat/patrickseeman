@@ -51,7 +51,7 @@ const RobotIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const CoinsIcon = (props: SVGProps<SVGSVGElement>) => (
+const TerminalIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     aria-hidden="true"
     fill="none"
@@ -62,10 +62,8 @@ const CoinsIcon = (props: SVGProps<SVGSVGElement>) => (
     strokeLinejoin="round"
     {...props}
   >
-    <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />
-    <path d="M15 6h1v4" />
-    <path d="m6.134 14.768.866-.5 2 3.464" />
-    <circle cx="16" cy="8" r="6" />
+    <path d="M12 19h8" />
+    <path d="m4 17 6-6-6-6" />
   </svg>
 );
 
@@ -110,7 +108,7 @@ const paths: PathOption[] = [
     description: 'Smart contracts, DeFi & audits',
     href: 'https://web3.patrickseeman.com',
     accent: 'indigo',
-    icon: CoinsIcon,
+    icon: TerminalIcon,
   },
 ];
 
