@@ -58,12 +58,14 @@ const TerminalIcon = (props: SVGProps<SVGSVGElement>) => (
     viewBox="0 0 24 24"
     stroke="currentColor"
     strokeWidth={1.6}
-    strokeLinecap="round"
-    strokeLinejoin="round"
     {...props}
   >
-    <path d="M12 19h8" />
-    <path d="m4 17 6-6-6-6" />
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m7.5 9 2.5 2.5-2.5 2.5m5 0h4"
+    />
   </svg>
 );
 
